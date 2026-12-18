@@ -98,7 +98,7 @@ sudo usermod -aG docker ec2-user
 - sudo systemctl enable docker: Configures Docker to start automatically on system boot.
 - sudo usermod -aG docker ec2-user: Adds ec2-user to the docker group to run Docker commands without sudo (log out and back in for this to take effect).
 
-4. Run Jenkins with Docker Socket Access
+4. Run Jenkins with Docker Socket Access and install Docker CLI
 
 Security Note: Mounting /var/run/docker.sock gives the Jenkins container extensive control over the EC2 host's Docker daemon. Only run trusted Jenkins workloads on this instance. Find the host's Docker group ID (typically 993 on Amazon Linux) and launch the container:
 ```sh
@@ -126,6 +126,7 @@ Install Docker CLI.
 ```sh
 docker exec -u 0 jenkins apt-get update && docker exec -u 0 jenkins apt-get install -y docker.io
 ```
+![Jenkins Container](screenshots/2.2.JenkinsServer.png)
 
 5. Verify Permissions & Docker Communication
 
